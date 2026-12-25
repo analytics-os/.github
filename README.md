@@ -74,8 +74,6 @@ Proprietary — © Caldrion LLC. All rights reserved.
 
 What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-25). Each issue holds the detail.
 
-**In progress**
-
-- [Add the needs-triage label from every issue form, not only Feature](https://github.com/analytics-os/.github/issues/23) (in progress)
+Nothing is in progress right now.
 
 <!-- /factory:current-work -->
