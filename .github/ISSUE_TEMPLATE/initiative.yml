@@ -2,12 +2,22 @@ name: Initiative
 description: A portfolio-level outcome spanning a quarter or more; parent of Epics.
 title: "[Initiative]: "
 type: Initiative
+labels: [needs-triage]
 body:
   - type: markdown
     attributes:
       value: |
         Initiatives are portfolio-level outcomes for the Caldrion studio platform. Add the Epics that deliver it
         as **sub-issues** and post progress in the portfolio project's status updates.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: >-
+        Two to four sentences in plain English: what this is and what will be different when it is finished.
+        No technical terms.
+    validations:
+      required: true
   - type: textarea
     id: outcome
     attributes:
@@ -34,11 +44,18 @@ body:
     attributes:
       label: Target quarter
       options:
-        - 2026 Q4
         - 2027 Q1
         - 2027 Q2
         - 2027 Q3
         - 2027 Q4
+        - 2028 Q1
+        - 2028 Q2
         - Later
     validations:
       required: true
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical details
+      description: >-
+        For engineers; a non-technical reader can stop above this. Systems affected, constraints and dependencies.
