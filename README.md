@@ -14,7 +14,7 @@ The special `.github` repository of the [analytics-os](https://github.com/analyt
 - Organization profile (`profile/README.md`).
 - Default issue templates, each setting an organization issue type (Initiative > Epic > Feature / Task / Bug):
   - **Bug** (type Bug), **Work item** and **Decision needed** (type Task): Markdown templates.
-  - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML). Each starts with a required plain-English Summary and ends with optional Technical details.
+  - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
 - Issue chooser links (`config.yml`): Caldrion ventures (https://ventures.caldrion.com). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
@@ -62,25 +62,8 @@ Changes take effect as soon as they reach `main`: the profile on https://github.
 
 ## Security
 
-Please do not report a vulnerability in a public issue. Report it privately:
-
-- Email [support@caldrion.com](mailto:support@caldrion.com) with a subject that starts with "Security". This is the first route: the mailbox is on Google Workspace, so it keeps working when the caldrion.com website is down.
-- Or send a message through the contact form at [www.caldrion.com/contact](https://www.caldrion.com/contact), the contact published in [www.caldrion.com/.well-known/security.txt](https://www.caldrion.com/.well-known/security.txt). Start the message with "Security".
-
-The full policy is [SECURITY.md](SECURITY.md).
+To report a vulnerability, follow the [security policy](SECURITY.md) rather than opening a public issue.
 
 ## License / ownership
 
 Proprietary — © Caldrion LLC. All rights reserved.
-
-<!-- factory:current-work -->
-
-## Current work
-
-What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-25). Each issue holds the detail.
-
-**In progress**
-
-- [Add the needs-triage label from every issue form, not only Feature](https://github.com/analytics-os/.github/issues/23) (in progress)
-
-<!-- /factory:current-work -->
