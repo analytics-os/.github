@@ -62,12 +62,7 @@ Changes take effect as soon as they reach `main`: the profile on https://github.
 
 ## Security
 
-Please do not report a vulnerability in a public issue. Report it privately:
-
-- Email [support@caldrion.com](mailto:support@caldrion.com) with a subject that starts with "Security". This is the first route: the mailbox is on Google Workspace, so it keeps working when the caldrion.com website is down.
-- Or send a message through the contact form at [www.caldrion.com/contact](https://www.caldrion.com/contact), the contact published in [www.caldrion.com/.well-known/security.txt](https://www.caldrion.com/.well-known/security.txt). Start the message with "Security".
-
-The full policy is [SECURITY.md](SECURITY.md).
+To report a vulnerability, follow the [security policy](SECURITY.md) rather than opening a public issue.
 
 ## License / ownership
 
