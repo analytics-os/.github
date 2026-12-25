@@ -14,7 +14,7 @@ The special `.github` repository of the [analytics-os](https://github.com/analyt
 - Organization profile (`profile/README.md`).
 - Default issue templates, each setting an organization issue type (Initiative > Epic > Feature / Task / Bug):
   - **Bug** (type Bug), **Work item** and **Decision needed** (type Task): Markdown templates.
-  - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
+  - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML). Each starts with a required plain-English Summary and ends with optional Technical details.
 - Issue chooser links (`config.yml`): Caldrion ventures (https://ventures.caldrion.com). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
@@ -67,3 +67,15 @@ To report a vulnerability, follow the [security policy](SECURITY.md) rather than
 ## License / ownership
 
 Proprietary — © Caldrion LLC. All rights reserved.
+
+<!-- factory:current-work -->
+
+## Current work
+
+What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-25). Each issue holds the detail.
+
+**In progress**
+
+- [Add the needs-triage label from every issue form, not only Feature](https://github.com/analytics-os/.github/issues/23) (in progress)
+
+<!-- /factory:current-work -->
