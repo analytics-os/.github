@@ -62,11 +62,7 @@ Changes take effect as soon as they reach `main`: the profile on https://github.
 
 ## Security
 
-Please do not report a vulnerability in a public issue. Report it privately:
-
-- Send a message through the contact form at [www.caldrion.com/contact](https://www.caldrion.com/contact), the contact published in [www.caldrion.com/.well-known/security.txt](https://www.caldrion.com/.well-known/security.txt). Start the message with "Security".
-
-The full policy is [SECURITY.md](SECURITY.md).
+To report a vulnerability, follow the [security policy](SECURITY.md) rather than opening a public issue.
 
 ## License / ownership
 
