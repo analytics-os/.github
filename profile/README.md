@@ -27,4 +27,4 @@ Each pipeline pulls a third-party data source into **our own** Cloudflare D1 + R
 ## Contact
 
 - General: https://ventures.caldrion.com/contact
-- Security: please report vulnerabilities privately through [www.caldrion.com/contact](https://www.caldrion.com/contact) (the contact in [caldrion.com's security.txt](https://www.caldrion.com/.well-known/security.txt)) rather than in a public issue; see our [security policy](https://github.com/analytics-os/.github/blob/main/SECURITY.md).
+- Security: please report vulnerabilities privately by email to [support@caldrion.com](mailto:support@caldrion.com) (subject starting "Security"), or through [www.caldrion.com/contact](https://www.caldrion.com/contact) (the contact in [caldrion.com's security.txt](https://www.caldrion.com/.well-known/security.txt)) rather than in a public issue; see our [security policy](https://github.com/analytics-os/.github/blob/main/SECURITY.md).
