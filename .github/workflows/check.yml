@@ -22,17 +22,19 @@ jobs:
 
       # Report only: a dead link is usually an outage elsewhere, not something
       # the pull request broke, so it warns in the run summary instead of
-      # blocking every merge. Private analytics-os repositories answer 404 to
-      # the runner, so links into the organization are not checked.
+      # blocking every merge. Private repositories answer 404 to the runner, so
+      # links into analytics-os and moraph-com are not checked. --hidden takes
+      # in the templates under .github.
       - name: Links in Markdown answer
         uses: lycheeverse/lychee-action@v2
         continue-on-error: true
         with:
           args: >-
             --no-progress
+            --hidden
             --max-retries 2
             --accept 200..=299,429
-            --exclude '^https://github\.com/(orgs/)?analytics-os([/.]|$)'
+            --exclude '^https://github\.com/(orgs/)?(analytics-os|moraph-com)([/.]|$)'
             './**/*.md'
           fail: true
           jobSummary: true
