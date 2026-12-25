@@ -2,6 +2,7 @@ name: Epic
 description: A shippable body of work made of Features, Tasks and Bugs (add them as sub-issues).
 title: "[Epic]: "
 type: Epic
+labels: [needs-triage]
 body:
   - type: markdown
     attributes:
