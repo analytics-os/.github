@@ -4,7 +4,7 @@ This policy applies to every repository in the [analytics-os](https://github.com
 
 ## Supported versions
 
-Only the latest release is supported: what is currently in production on the web, and the latest version published in the App Store or on Google Play. Older releases, preview deployments, branches and unreleased builds do not receive security fixes. Fixes ship as a new release.
+Only the latest release is supported: what is currently in production on the web. Older releases, preview deployments, branches and unreleased builds do not receive security fixes. Fixes ship as a new release.
 
 ## Reporting a vulnerability
 
