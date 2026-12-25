@@ -72,3 +72,15 @@ The full policy is [SECURITY.md](SECURITY.md).
 ## License / ownership
 
 Proprietary — © Caldrion LLC. All rights reserved.
+
+<!-- factory:current-work -->
+
+## Current work
+
+What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-25). Each issue holds the detail.
+
+**In progress**
+
+- [Add the needs-triage label from every issue form, not only Feature](https://github.com/analytics-os/.github/issues/23) (in progress)
+
+<!-- /factory:current-work -->
