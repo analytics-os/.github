@@ -9,6 +9,15 @@ body:
         Initiatives are portfolio-level outcomes for the Caldrion studio platform. Add the Epics that deliver it
         as **sub-issues** and post progress in the portfolio project's status updates.
   - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: >-
+        Two to four sentences in plain English: what this is and what will be different when it is finished.
+        No technical terms.
+    validations:
+      required: true
+  - type: textarea
     id: outcome
     attributes:
       label: Outcome
@@ -42,3 +51,9 @@ body:
         - Later
     validations:
       required: true
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical details
+      description: >-
+        For engineers; a non-technical reader can stop above this. Systems affected, constraints and dependencies.

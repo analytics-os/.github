@@ -9,6 +9,15 @@ body:
         An Epic is a shippable body of work. After creating it, add its Features/Tasks/Bugs as **sub-issues**,
         set Priority, Start date and Target date, and link it to its parent **Initiative**.
   - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: >-
+        Two to four sentences in plain English: what this is and what will be different when it is finished.
+        No technical terms.
+    validations:
+      required: true
+  - type: textarea
     id: outcome
     attributes:
       label: Outcome
@@ -38,3 +47,9 @@ body:
       description: Measurable signals that this Epic achieved its outcome.
     validations:
       required: true
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical details
+      description: >-
+        For engineers; a non-technical reader can stop above this. Systems affected, constraints, dependencies and links to designs.

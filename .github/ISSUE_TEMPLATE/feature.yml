@@ -5,6 +5,15 @@ type: Feature
 labels: [needs-triage]
 body:
   - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: >-
+        Two to four sentences in plain English: what this is and what will be different when it is finished.
+        No technical terms.
+    validations:
+      required: true
+  - type: textarea
     id: problem
     attributes:
       label: Problem
@@ -33,3 +42,9 @@ body:
         - [ ] 
     validations:
       required: true
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical details
+      description: >-
+        For engineers; a non-technical reader can stop above this. Files, services, tables, constraints and evidence.
