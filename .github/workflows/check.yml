@@ -1,0 +1,41 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Issue forms and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # Blocking: a form that fails here disappears from the issue chooser.
+      - name: Issue forms parse and have name, description and body
+        run: python3 .github/scripts/check-issue-forms.py
+
+      # Report only: a dead link is usually an outage elsewhere, not something
+      # the pull request broke, so it warns in the run summary instead of
+      # blocking every merge. Private analytics-os repositories answer 404 to
+      # the runner, so links into the organization are not checked.
+      - name: Links in Markdown answer
+        uses: lycheeverse/lychee-action@v2
+        continue-on-error: true
+        with:
+          args: >-
+            --no-progress
+            --max-retries 2
+            --accept 200..=299,429
+            --exclude '^https://github\.com/(orgs/)?analytics-os([/.]|$)'
+            './**/*.md'
+          fail: true
+          jobSummary: true
+          format: markdown
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
