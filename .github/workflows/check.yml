@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
 
       # Blocking: a form that fails here disappears from the issue chooser.
-      - name: Issue forms parse and have name, description and body
+      - name: Issue templates parse and have the keys GitHub needs
         run: python3 .github/scripts/check-issue-forms.py
 
       # Report only: a dead link is usually an outage elsewhere, not something

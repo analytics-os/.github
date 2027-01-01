@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Check every issue form in .github/ISSUE_TEMPLATE parses and has the keys GitHub needs.
+"""Check every issue template in .github/ISSUE_TEMPLATE parses and has the keys GitHub needs.
 
-GitHub drops a malformed form from the issue chooser without any warning, so this
-fails loudly instead. Usage: python3 .github/scripts/check-issue-forms.py [dir]
+Forms (*.yml) need name, description and body. Markdown templates (*.md) need a
+front matter block (between --- lines) that parses as YAML, with non-empty name
+and about, a type among the organization's issue types and labels as a list.
+GitHub drops a malformed template from the issue chooser without any warning, so
+this fails loudly instead. Usage: python3 .github/scripts/check-issue-forms.py [dir]
 """
 import glob
 import os
@@ -11,6 +14,33 @@ import sys
 import yaml
 
 FIELD_TYPES = {"markdown", "textarea", "input", "dropdown", "checkboxes"}
+# The organization's issue types (README: Initiative > Epic > Feature / Task / Bug).
+ISSUE_TYPES = {"Initiative", "Epic", "Feature", "Task", "Bug"}
+
+
+def read_front_matter(text):
+    """Return the YAML text between the opening and closing --- lines, or None."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    for i, line in enumerate(lines[1:], start=1):
+        if line.strip() == "---":
+            return "\n".join(lines[1:i])
+    return None
+
+
+def check_markdown(path, meta):
+    if not isinstance(meta, dict):
+        return ["front matter is not a mapping"]
+    errors = []
+    for key in ("name", "about"):
+        if not isinstance(meta.get(key), str) or not meta[key].strip():
+            errors.append(f"'{key}' is missing or not a non-empty string")
+    if "type" in meta and meta["type"] not in ISSUE_TYPES:
+        errors.append(f"type {meta['type']!r} is not one of {sorted(ISSUE_TYPES)}")
+    if "labels" in meta and not isinstance(meta["labels"], list):
+        errors.append("'labels' is not a list")
+    return errors
 
 
 def check_form(path, form):
@@ -61,17 +91,31 @@ def check_form(path, form):
 
 def main():
     folder = sys.argv[1] if len(sys.argv) > 1 else ".github/ISSUE_TEMPLATE"
-    paths = sorted(glob.glob(os.path.join(folder, "*.yml")) + glob.glob(os.path.join(folder, "*.yaml")))
+    paths = sorted(
+        glob.glob(os.path.join(folder, "*.yml"))
+        + glob.glob(os.path.join(folder, "*.yaml"))
+        + glob.glob(os.path.join(folder, "*.md"))
+    )
     failed = 0
     for path in paths:
+        is_markdown = path.endswith(".md")
         try:
             with open(path, encoding="utf-8") as f:
-                doc = yaml.safe_load(f)
+                text = f.read()
+            if is_markdown:
+                text = read_front_matter(text)
+                if text is None:
+                    print(f"::error file={path}::no front matter between --- lines")
+                    failed += 1
+                    continue
+            doc = yaml.safe_load(text)
         except yaml.YAMLError as e:
             print(f"::error file={path}::YAML does not parse: {e}")
             failed += 1
             continue
-        if os.path.basename(path) in ("config.yml", "config.yaml"):
+        if is_markdown:
+            errors = check_markdown(path, doc)
+        elif os.path.basename(path) in ("config.yml", "config.yaml"):
             errors = [] if isinstance(doc, dict) else ["top level is not a mapping"]
         else:
             errors = check_form(path, doc)
