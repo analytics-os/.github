@@ -13,6 +13,33 @@ import yaml
 FIELD_TYPES = {"markdown", "textarea", "input", "dropdown", "checkboxes"}
 
 
+def check_dropdown_options(where, opts):
+    """GitHub wants each dropdown option to be a non-empty string, with no repeats."""
+    errors = []
+    seen = set()
+    for j, opt in enumerate(opts):
+        if not isinstance(opt, str) or not opt.strip():
+            errors.append(f"{where}: dropdown options[{j}] {opt!r} is not a non-empty string")
+            continue
+        if opt in seen:
+            errors.append(f"{where}: dropdown option {opt!r} is repeated")
+        seen.add(opt)
+    return errors
+
+
+def check_checkbox_options(where, opts):
+    """GitHub wants each checkbox option to be a mapping with a non-empty string label."""
+    errors = []
+    for j, opt in enumerate(opts):
+        if not isinstance(opt, dict):
+            errors.append(f"{where}: checkboxes options[{j}] is not a mapping with a label")
+            continue
+        label = opt.get("label")
+        if not isinstance(label, str) or not label.strip():
+            errors.append(f"{where}: checkboxes options[{j}] needs a non-empty string label")
+    return errors
+
+
 def check_form(path, form):
     errors = []
     if not isinstance(form, dict):
@@ -49,6 +76,10 @@ def check_form(path, form):
             opts = attrs.get("options")
             if not isinstance(opts, list) or not opts:
                 errors.append(f"{where}: {kind} needs a non-empty attributes.options list")
+            elif kind == "dropdown":
+                errors += check_dropdown_options(where, opts)
+            else:
+                errors += check_checkbox_options(where, opts)
         item_id = item.get("id")
         if item_id is not None:
             if item_id in ids:
