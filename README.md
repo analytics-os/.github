@@ -21,7 +21,7 @@ The special `.github` repository of the [analytics-os](https://github.com/analyt
 
 ## Tech stack
 
-Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime.
+Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime. One GitHub Actions check (`.github/workflows/check.yml`) runs on every pull request and push to `main`: a Python 3 script with PyYAML that every pull request must pass, plus a report-only Markdown link check.
 
 ## Repository structure
 
@@ -35,6 +35,8 @@ profile/README.md                           the organization profile shown on gi
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
 .github/pull_request_template.md            default pull request template
+.github/scripts/check-issue-forms.py        checks every issue form parses and has name, description and body
+.github/workflows/check.yml                 the Check workflow: runs that script (blocking) and a link check (report only)
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
 ```
@@ -49,7 +51,13 @@ cd .github
 # edit profile/README.md or a file under .github/, then open a pull request
 ```
 
-There is nothing to install or build. No environment variables or secrets.
+Before pushing, run the check the pull request must pass (needs Python 3 and PyYAML, `pip install pyyaml`):
+
+```sh
+python3 .github/scripts/check-issue-forms.py
+```
+
+There is nothing else to install or build. No environment variables or secrets.
 
 ## Deployment
 
