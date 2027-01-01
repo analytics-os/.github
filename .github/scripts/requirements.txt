@@ -1,0 +1,2 @@
+# Python packages .github/scripts needs; the Check workflow and local runs install these.
+pyyaml==6.0.2

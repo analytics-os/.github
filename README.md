@@ -49,7 +49,7 @@ cd .github
 # edit profile/README.md or a file under .github/, then open a pull request
 ```
 
-There is nothing to install or build. No environment variables or secrets.
+There is nothing to build. No environment variables or secrets. To run the blocking check locally: `python3 -m pip install -r .github/scripts/requirements.txt && python3 .github/scripts/check-issue-forms.py`.
 
 ## Deployment
 

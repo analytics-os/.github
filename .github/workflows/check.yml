@@ -16,9 +16,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # PyYAML is installed here rather than assumed from the runner image,
+      # which may drop it at any time.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install script dependencies
+        run: python -m pip install -r .github/scripts/requirements.txt
+
       # Blocking: a form that fails here disappears from the issue chooser.
       - name: Issue forms parse and have name, description and body
-        run: python3 .github/scripts/check-issue-forms.py
+        run: python .github/scripts/check-issue-forms.py
 
       # Report only: a dead link is usually an outage elsewhere, not something
       # the pull request broke, so it warns in the run summary instead of
