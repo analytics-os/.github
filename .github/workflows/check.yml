@@ -22,7 +22,8 @@ jobs:
 
       # Report only: a dead link is usually an outage elsewhere, not something
       # the pull request broke, so it warns in the run summary instead of
-      # blocking every merge. Private repositories answer 404 to the runner, so
+      # blocking every merge; the weekly links-weekly.yml run files dead links
+      # in an issue so they are not lost. Private repositories answer 404 to the runner, so
       # links into analytics-os and moraph-com are not checked. --hidden takes
       # in the templates under .github.
       - name: Links in Markdown answer

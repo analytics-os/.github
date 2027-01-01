@@ -1,0 +1,98 @@
+name: Dead links
+
+# Weekly, the link check that only warns on pull requests (check.yml) keeps one
+# issue labelled documentation up to date: it opens it when links are dead,
+# rewrites its body with each week's list while they stay dead, and closes it
+# when they all answer again. Pull requests keep the report-only behaviour.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: dead-links
+  cancel-in-progress: false
+
+jobs:
+  links:
+    name: Report dead links in an issue
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same arguments as the step in check.yml: keep the two in step.
+      - name: Links in Markdown answer
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --hidden
+            --max-retries 2
+            --accept 200..=299,429
+            --exclude '^https://github\.com/(orgs/)?(analytics-os|moraph-com)([/.]|$)'
+            './**/*.md'
+          fail: false
+          jobSummary: true
+          format: markdown
+          output: ./lychee/out.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Open, update or close the dead-links issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="Dead links in Markdown"
+          label="documentation"
+
+          # lychee: 0 all links answer, 2 some links are dead, anything else
+          # means the check itself failed, so no verdict either way.
+          case "$EXIT_CODE" in
+            0|2) ;;
+            *) echo "::error::lychee exited $EXIT_CODE: the link check did not run"; exit 1 ;;
+          esac
+
+          number=$(gh issue list --state open --label "$label" --limit 100 \
+            --json number,title --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+
+          if [ "$EXIT_CODE" = "0" ]; then
+            if [ -n "$number" ]; then
+              gh issue close "$number" --reason completed \
+                --comment "All links answer again ([run]($RUN_URL))."
+              echo "Closed #$number."
+            else
+              echo "No dead links and no open issue."
+            fi
+            exit 0
+          fi
+
+          body=$(mktemp)
+          {
+            echo "The weekly link check found dead links in this repository's Markdown."
+            echo "This issue is rewritten by each weekly run while links stay dead, and closed once they all answer."
+            echo
+            echo "Last run: $RUN_URL"
+            echo
+            # An issue body holds at most 65536 characters.
+            head -c 60000 lychee/out.md
+          } > "$body"
+
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$body"
+            echo "Updated #$number."
+          else
+            gh label create "$label" --color 0075ca \
+              --description "Improvements or additions to documentation" 2>/dev/null || true
+            gh issue create --title "$title" --label "$label" --body-file "$body"
+          fi
