@@ -11,6 +11,8 @@ import sys
 import yaml
 
 FIELD_TYPES = {"markdown", "textarea", "input", "dropdown", "checkboxes"}
+# The organization's issue types; a form naming any other type files its issues untyped.
+ISSUE_TYPES = {"Task", "Bug", "Feature", "Epic", "Initiative"}
 
 
 def check_form(path, form):
@@ -20,6 +22,12 @@ def check_form(path, form):
     for key in ("name", "description"):
         if not isinstance(form.get(key), str) or not form[key].strip():
             errors.append(f"'{key}' is missing or not a non-empty string")
+    if "type" in form and form["type"] not in ISSUE_TYPES:
+        errors.append(f"'type' {form['type']!r} is not one of the issue types {sorted(ISSUE_TYPES)}")
+    if "labels" in form:
+        labels = form["labels"]
+        if not isinstance(labels, list) or not all(isinstance(x, str) and x.strip() for x in labels):
+            errors.append(f"'labels' {labels!r} is not a list of strings")
     body = form.get("body")
     if not isinstance(body, list) or not body:
         return errors + ["'body' is missing or not a non-empty list"]
@@ -43,6 +51,12 @@ def check_form(path, form):
                 errors.append(f"{where}: markdown needs attributes.value")
             continue
         has_field = True
+        validations = item.get("validations")
+        if validations is not None:
+            if not isinstance(validations, dict):
+                errors.append(f"{where}: 'validations' is not a mapping")
+            elif "required" in validations and not isinstance(validations["required"], bool):
+                errors.append(f"{where}: validations.required {validations['required']!r} is not true or false")
         if not isinstance(attrs.get("label"), str) or not attrs["label"].strip():
             errors.append(f"{where}: {kind} needs attributes.label")
         if kind in ("dropdown", "checkboxes"):
