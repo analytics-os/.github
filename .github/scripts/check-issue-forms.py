@@ -59,6 +59,32 @@ def check_form(path, form):
     return errors
 
 
+def check_config(config):
+    """Check the issue chooser settings (config.yml), which GitHub ignores whole if malformed."""
+    if not isinstance(config, dict):
+        return ["top level is not a mapping"]
+    errors = []
+    if "blank_issues_enabled" in config and not isinstance(config["blank_issues_enabled"], bool):
+        errors.append(f"'blank_issues_enabled' must be true or false, not {config['blank_issues_enabled']!r}")
+    links = config.get("contact_links")
+    if links is None:
+        return errors
+    if not isinstance(links, list):
+        return errors + ["'contact_links' is not a list"]
+    for i, link in enumerate(links):
+        where = f"contact_links[{i}]"
+        if not isinstance(link, dict):
+            errors.append(f"{where} is not a mapping")
+            continue
+        for key in ("name", "about", "url"):
+            if not isinstance(link.get(key), str) or not link[key].strip():
+                errors.append(f"{where}: '{key}' is missing or not a non-empty string")
+        url = link.get("url")
+        if isinstance(url, str) and url.strip() and not url.strip().startswith("https://"):
+            errors.append(f"{where}: url {url!r} is not an https:// URL")
+    return errors
+
+
 def main():
     folder = sys.argv[1] if len(sys.argv) > 1 else ".github/ISSUE_TEMPLATE"
     paths = sorted(glob.glob(os.path.join(folder, "*.yml")) + glob.glob(os.path.join(folder, "*.yaml")))
@@ -72,7 +98,7 @@ def main():
             failed += 1
             continue
         if os.path.basename(path) in ("config.yml", "config.yaml"):
-            errors = [] if isinstance(doc, dict) else ["top level is not a mapping"]
+            errors = check_config(doc)
         else:
             errors = check_form(path, doc)
         for err in errors:
