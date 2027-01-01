@@ -16,6 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Blocking: the checker's own tests, so a change that made it pass every
+      # form (an early return, a wrong glob) fails here instead of going green.
+      - name: Issue-form checker tests
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+
       # Blocking: a form that fails here disappears from the issue chooser.
       - name: Issue forms parse and have name, description and body
         run: python3 .github/scripts/check-issue-forms.py

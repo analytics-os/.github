@@ -1,0 +1,6 @@
+name: Unknown type
+description: A field of a type GitHub does not know.
+body:
+  - type: textbox
+    attributes:
+      label: Summary

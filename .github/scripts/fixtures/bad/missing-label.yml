@@ -1,0 +1,6 @@
+name: Missing label
+description: An input with no label.
+body:
+  - type: input
+    attributes:
+      placeholder: no label here

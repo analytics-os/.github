@@ -1,0 +1,24 @@
+name: Good form
+description: A form that passes every rule.
+labels: [triage]
+body:
+  - type: markdown
+    attributes:
+      value: Tell us what you need.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options: [Small, Large]
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: I checked

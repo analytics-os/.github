@@ -1,0 +1,5 @@
+name: No description
+body:
+  - type: input
+    attributes:
+      label: Title
