@@ -20,6 +20,9 @@ jobs:
       - name: Issue forms parse and have name, description and body
         run: python3 .github/scripts/check-issue-forms.py
 
+      - name: Issue-form checker tests
+        run: python3 .github/scripts/test_check_issue_forms.py
+
       # Report only: a dead link is usually an outage elsewhere, not something
       # the pull request broke, so it warns in the run summary instead of
       # blocking every merge. Private repositories answer 404 to the runner, so

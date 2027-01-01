@@ -6,11 +6,14 @@ fails loudly instead. Usage: python3 .github/scripts/check-issue-forms.py [dir]
 """
 import glob
 import os
+import re
 import sys
 
 import yaml
 
 FIELD_TYPES = {"markdown", "textarea", "input", "dropdown", "checkboxes"}
+# GitHub accepts only letters, digits, '-' and '_' in a field id.
+ID_PATTERN = re.compile(r"[A-Za-z0-9_-]+")
 
 
 def check_form(path, form):
@@ -24,6 +27,7 @@ def check_form(path, form):
     if not isinstance(body, list) or not body:
         return errors + ["'body' is missing or not a non-empty list"]
     ids = set()
+    labels = set()
     has_field = False
     for i, item in enumerate(body):
         where = f"body[{i}]"
@@ -43,17 +47,26 @@ def check_form(path, form):
                 errors.append(f"{where}: markdown needs attributes.value")
             continue
         has_field = True
-        if not isinstance(attrs.get("label"), str) or not attrs["label"].strip():
+        label = attrs.get("label")
+        if not isinstance(label, str) or not label.strip():
             errors.append(f"{where}: {kind} needs attributes.label")
+        else:
+            # GitHub refuses a form whose fields share a label.
+            if label.strip() in labels:
+                errors.append(f"{where}: duplicate label {label.strip()!r}")
+            labels.add(label.strip())
         if kind in ("dropdown", "checkboxes"):
             opts = attrs.get("options")
             if not isinstance(opts, list) or not opts:
                 errors.append(f"{where}: {kind} needs a non-empty attributes.options list")
         item_id = item.get("id")
         if item_id is not None:
-            if item_id in ids:
+            if not isinstance(item_id, str) or not ID_PATTERN.fullmatch(item_id):
+                errors.append(f"{where}: id {item_id!r} may only hold letters, digits, '-' and '_'")
+            elif item_id in ids:
                 errors.append(f"{where}: duplicate id {item_id!r}")
-            ids.add(item_id)
+            else:
+                ids.add(item_id)
     if not has_field:
         errors.append("'body' has no input field (only markdown)")
     return errors
