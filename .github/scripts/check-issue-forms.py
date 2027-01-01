@@ -2,18 +2,62 @@
 """Check every issue form in .github/ISSUE_TEMPLATE parses and has the keys GitHub needs.
 
 GitHub drops a malformed form from the issue chooser without any warning, so this
-fails loudly instead. Usage: python3 .github/scripts/check-issue-forms.py [dir]
+fails loudly instead. It also fails when a Target quarter dropdown (id: quarter) has
+gone stale: its options must be eight consecutive quarters, the first not before the
+current quarter, then "Later". Set CHECK_TODAY=YYYY-MM-DD to check as of another day.
+Usage: python3 .github/scripts/check-issue-forms.py [dir]
 """
+import datetime
 import glob
 import os
+import re
 import sys
 
 import yaml
 
 FIELD_TYPES = {"markdown", "textarea", "input", "dropdown", "checkboxes"}
+QUARTER_COUNT = 8
+QUARTER_RE = re.compile(r"^(\d{4}) Q([1-4])$")
 
 
-def check_form(path, form):
+def today():
+    value = os.environ.get("CHECK_TODAY")
+    return datetime.date.fromisoformat(value) if value else datetime.date.today()
+
+
+def quarter_number(year, q):
+    return year * 4 + q - 1
+
+
+def quarter_label(n):
+    return f"{n // 4} Q{n % 4 + 1}"
+
+
+def check_quarters(where, options, day):
+    """Target quarter options: eight consecutive quarters, the first not yet past, then Later."""
+    options = [str(o) for o in options]
+    current = quarter_number(day.year, (day.month - 1) // 3 + 1)
+    errors = []
+    if not options or options[-1] != "Later":
+        errors.append(f"{where}: Target quarter options must end with 'Later'")
+    quarters = options[:-1] if options and options[-1] == "Later" else options
+    matches = [QUARTER_RE.match(o) for o in quarters]
+    bad = [o for o, m in zip(quarters, matches) if m is None]
+    if bad:
+        errors.append(f"{where}: Target quarter options {bad} are not 'YYYY QN'")
+    else:
+        nums = [quarter_number(int(m.group(1)), int(m.group(2))) for m in matches]
+        if len(nums) != QUARTER_COUNT or any(b - a != 1 for a, b in zip(nums, nums[1:])):
+            errors.append(f"{where}: Target quarter needs {QUARTER_COUNT} consecutive quarters before 'Later'")
+        if nums and nums[0] < current:
+            errors.append(f"{where}: Target quarter starts at {quarters[0]}, already past on {day.isoformat()}")
+    if errors:
+        expected = [quarter_label(current + i) for i in range(QUARTER_COUNT)] + ["Later"]
+        errors.append(f"{where}: roll Target quarter forward to: {', '.join(expected)}")
+    return errors
+
+
+def check_form(path, form, day=None):
     errors = []
     if not isinstance(form, dict):
         return ["top level is not a mapping"]
@@ -49,6 +93,8 @@ def check_form(path, form):
             opts = attrs.get("options")
             if not isinstance(opts, list) or not opts:
                 errors.append(f"{where}: {kind} needs a non-empty attributes.options list")
+            elif kind == "dropdown" and item.get("id") == "quarter":
+                errors += check_quarters(where, opts, day or today())
         item_id = item.get("id")
         if item_id is not None:
             if item_id in ids:

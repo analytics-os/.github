@@ -4,6 +4,10 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The first day of each quarter, so a Target quarter list that has just gone
+  # stale fails here instead of waiting for the next pull request.
+  schedule:
+    - cron: "17 6 1 1,4,7,10 *"
 
 permissions:
   contents: read
@@ -19,6 +23,9 @@ jobs:
       # Blocking: a form that fails here disappears from the issue chooser.
       - name: Issue forms parse and have name, description and body
         run: python3 .github/scripts/check-issue-forms.py
+
+      - name: Issue form check tests
+        run: python3 -m unittest discover -s tests -v
 
       # Report only: a dead link is usually an outage elsewhere, not something
       # the pull request broke, so it warns in the run summary instead of
