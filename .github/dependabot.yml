@@ -1,5 +1,5 @@
-# Proposes newer versions of the actions the workflows pin by commit (actions/checkout in check.yml), and their
-# security fixes. Dependabot keeps the commit pin and updates the version comment after it.
+# Proposes newer versions of the actions check.yml uses (actions/checkout, lycheeverse/lychee-action), and their
+# security fixes.
 version: 2
 updates:
   - package-ecosystem: github-actions
