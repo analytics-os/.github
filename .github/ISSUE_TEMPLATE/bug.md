@@ -7,8 +7,8 @@ labels: [needs-triage]
 ---
 
 <!-- Title: the symptom in plain words ("Customers are charged twice when…"), under about 80 characters. Do not
-report a security weakness here: email support@caldrion.com with the subject
-Security, in private, or use https://www.caldrion.com/contact. Never paste passwords, keys, tokens or anyone's personal details.
+report a security weakness here: follow the security policy, in private:
+https://github.com/analytics-os/.github/blob/main/SECURITY.md. Never paste passwords, keys, tokens or anyone's personal details.
 The standard: Moraph's writing standard for work records, sections 4.2 and 4.5. -->
 
 ## Status at a glance
