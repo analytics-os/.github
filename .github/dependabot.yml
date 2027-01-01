@@ -1,0 +1,10 @@
+# Proposes newer versions of the actions check.yml uses (actions/checkout, lycheeverse/lychee-action), and their
+# security fixes.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
